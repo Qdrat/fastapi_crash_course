@@ -1,6 +1,6 @@
 from typing import Optional
 
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 
 
 class STasksAdd(BaseModel):
@@ -10,6 +10,7 @@ class STasksAdd(BaseModel):
 class STask(STasksAdd):
     id: int
 
+    model_config = ConfigDict(from_attributes=True)
 
 class STaskId(BaseModel):
     ok: bool = True
